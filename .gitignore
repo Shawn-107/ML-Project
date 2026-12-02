@@ -1,0 +1,60 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/dga/*.csv
+data/mirai/
+data/unsw/*.csv
+reference/
+legacy/original_artifacts/
+*.joblib
+*.pt
+
+# --- added for the public repo ---
+.venv313/
+.runtime/
+*.egg-info/
+# datasets are large and have their own licences: only the sources note is kept
+data/*
+!data/SOURCES.md
+# model files are pickles: rebuild them with the training commands, never publish or load strangers' pickles
+models/**/*.joblib
+legacy/models_backup_sklearn19/
+# score caches (rebuilt by the pipeline)
+*.npz
+!tests/data/*.npz
+# dashboard: local password and config, live logs
+tools/dashboard/PASSWORD.txt
+tools/dashboard/server.conf
+tools/dashboard/server.out
+tools/dashboard/logs/
+# captures, runtime logs, editor files
+*.pcap
+*.log
+*.err
+.claude/
+# third-party dataset copies and files derived from them (UNSW-NB15 and other sample files): get them from the sources in data/SOURCES.md
+legacy/nids_backend/data/*.csv
+reports/csv/*.csv
+
+# local only: credits and third-party licence texts (not published)
+credits/
+tools/dashboard/uploads/
+
+# dashboard local state (users, password file, uploads)
+local/
+
+# local-only comparison copy of a reference detector (never commit; restore with: cp -r reference/vendored/realtools layered_nids/realtools)
+layered_nids/realtools/
+
+# local-only reference column of the benchmark
+layered_nids/legacy/anomaly/_reference_original.py
+
+# --- repository scope (2026-11-22): code and trained flow models only; everything else stays local ---
+reports/
+CLAUDE.md
+legacy/**/reports/
+legacy/**/models/
+!models/csv/
+!models/csv/*.joblib
+!models/csv/*.meta.json
